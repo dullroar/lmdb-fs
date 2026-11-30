@@ -10,3 +10,4 @@ Update this index when you add a document. Open only the file whose **Read when*
 | [Controls adoption](./controls-adoption.md) | Read when you change the pinned controls library, the check shim, `controls.toml` or the control jobs in CI, or when a control check fails. |
 | [Architecture premises](./design/README.md) | Read when changing the design, boundaries or dependencies, or before simplifying a deliberate seam. |
 | [Ralph Looper](https://github.com/dullroar/ralph-looper#use) | Read when you need the upstream runner commands and worktree rules. |
+| [prit.md](./prit.md) | The `/prit` skill: commit check, push, PR, merge and cleanup in five scripts. |
