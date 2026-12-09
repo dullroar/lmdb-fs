@@ -1,0 +1,12 @@
+---
+gist: "Read when: you run the plan preflight checker, or CI fails on `plan_preflight.py`."
+---
+# Plan preflight
+
+Run the checker before the first run of a plan. Run it again after each change to the steps of the plan.
+
+```bash
+python3 scripts/plan_preflight.py plans/<plan>
+```
+
+CI runs `python3 scripts/plan_preflight.py --all`. Exit 0 is a pass. Exit 1 is a conflict.
