@@ -10,7 +10,7 @@ Reduce repeated parsing, fixture construction and equivalent assertions where th
 
 Default branch `main`. These entries come from the tracked tree. Confirm branch protection, exact checks, timings and the complete local inventory in step 01.
 
-- [.github/workflows/context.yml](../../.github/workflows/context.yml) runs on pull_request, push with jobs controls, check, preflight, docker. Entry points include `python3 scripts/check_context.py`, `python3 scripts/secret_guard.py --tracked`, `python3 scripts/secret_guard.py --range "$BASE_SHA..$HEAD_SHA"`, `python3 scripts/plan_preflight.py --all`, `bash scripts/test_docker.sh`.
+- [.github/workflows/context.yml](../../../.github/workflows/context.yml) runs on pull_request, push with jobs controls, check, preflight, docker. Entry points include `python3 scripts/check_context.py`, `python3 scripts/secret_guard.py --tracked`, `python3 scripts/secret_guard.py --range "$BASE_SHA..$HEAD_SHA"`, `python3 scripts/plan_preflight.py --all`, `bash scripts/test_docker.sh`.
 
 Profile `tests/test_config.py`, `tests/test_lmdb_backend.py` and `tests/test_query.py` around config parsing and repeated generated LMDB seed data. Trace ownership of a read-only seed and copy it for mutation, cache policy or concurrency tests. Compare repeated mount/operation path assertions at equivalent boundaries.
 
