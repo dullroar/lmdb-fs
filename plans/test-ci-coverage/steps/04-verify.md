@@ -1,13 +1,13 @@
 ---
 id: 04-verify
-status: pending
+status: done
 depends_on: [03-guidance]
 touches:
   - "plans/test-ci-coverage/records/verification.md"
 lane: none
 gate: "test -s plans/test-ci-coverage/records/verification.md && python3 scripts/plan_preflight.py --all && git diff --check && bash scripts/test_docker.sh"
 requirements: [R4]
-evidence: ""
+evidence: "Three paired Docker full gates with the real FUSE mount, 63 equal native IDs, 80 equal control subtests and identical native skip. Exact current PR check, controls, preflight and docker successes including checkout and runtime mount. See records/verification.md."
 ---
 
 # Prove coverage and pipeline parity
