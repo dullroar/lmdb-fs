@@ -119,3 +119,7 @@ LMDB_FS_RUN_FUSE_TESTS=1 uv run pytest -m integration
 `--cache-size 0` or `--no-cache` disables caching. A cached result is also
 bounded by `--cache-max-nodes` (10,000 by default), so a root or broad query
 cannot consume the cache with a million virtual file entries.
+
+## Acknowledgement
+
+Some ideas here were taken from [Ponytail](https://github.com/DietrichGebert/ponytail) with great gratitude.
