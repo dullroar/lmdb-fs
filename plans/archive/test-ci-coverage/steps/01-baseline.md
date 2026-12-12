@@ -1,13 +1,13 @@
 ---
 id: 01-baseline
-status: pending
+status: done
 depends_on: []
 touches:
   - "plans/test-ci-coverage/records/baseline.md"
 lane: none
 gate: "test -s plans/test-ci-coverage/records/baseline.md && python3 scripts/plan_preflight.py --all"
 requirements: [R1]
-evidence: ""
+evidence: "Exact live main c626c9d; 63 collected IDs, three native core and Docker repeats, Docker real mount pass, profiled fixture and parser work, exact four hosted jobs and ruleset 27270359. See records/baseline.md."
 ---
 
 # Measure the complete current gate
