@@ -1,0 +1,49 @@
+schema_version = 1
+
+# No regression level. The core tests need the locked dev dependencies, and the
+# host has no offline cache for them. The audit found no fast host-side test
+# command that runs without Docker.
+
+# Full: the commands of the jobs controls, check, preflight and docker of
+# .github/workflows/context.yml. The docker job builds an image and mounts FUSE
+# on the Docker daemon of the host, so this level is exclusive. One run of the
+# suite prints two pytest summaries (core and mount), so no `ids` key is set.
+[levels.full]
+commands = [
+  "python3 scripts/check_context.py",
+  "python3 scripts/secret_guard.py --tracked",
+  "python3 scripts/plan_preflight.py --all",
+  "bash scripts/test_docker.sh",
+]
+timeout_minutes = 37
+exclusive = true
+ci_workflow = ".github/workflows/context.yml"
+# The range check needs the pull request base and head. The FUSE device check
+# loads a kernel module on the hosted runner. test_docker.sh fails by itself
+# if the device is missing.
+ci_only = [
+  "python3 scripts/secret_guard.py --range",
+  "if [[ ! -c /dev/fuse ]]; then",
+]
+
+[[escalate]]
+reason = "the files that build the test image and its locked dependencies"
+paths = ["Dockerfile", ".dockerignore", "pyproject.toml", "uv.lock", "scripts/test_docker.sh"]
+level = "full"
+
+[[escalate]]
+reason = "test discovery and shared fixtures serve many tests"
+paths = ["tests/conftest.py", "tests/fixtures/**"]
+level = "full"
+compare_ids = true
+
+[[escalate]]
+reason = "security controls, their pin and the workflows"
+paths = [
+  "controls.toml",
+  "scripts/controls-requirements.txt",
+  "scripts/secret_guard.py",
+  "scripts/install_hooks.sh",
+  ".github/workflows/**",
+]
+level = "full"
