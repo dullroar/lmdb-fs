@@ -1,6 +1,6 @@
 ---
 id: f01-audit
-status: pending
+status: done
 depends_on: []
 touches:
   - plans/test-levels/records/audit.md
@@ -11,7 +11,7 @@ requirements: [R1]
 gate: test -s plans/test-levels/records/audit.md && grep -Eq '^base-commit: [0-9a-f]{40}$' plans/test-levels/records/audit.md && grep -q '^ci-command: ' plans/test-levels/records/audit.md && grep -Eq '^run-3-seconds: [0-9.]+$' plans/test-levels/records/audit.md && (grep -q '^result: pass$' plans/test-levels/records/audit.md || grep -q '^report-split: yes$' plans/test-levels/records/audit.md || (grep -q '^id-format: pytest-verbose$' plans/test-levels/records/audit.md && grep -q '^result: fail (ids not read)$' plans/test-levels/records/audit.md)) && (test ! -f scripts/build_indexes.py || python3 scripts/build_indexes.py --check) && python3 scripts/plan_preflight.py plans/test-levels && (test ! -f scripts/check_context.py || python3 scripts/check_context.py) && git diff --check
 claimed_by: ""
 claimed_at: ""
-evidence: ""
+evidence: "2026-12-15: audit recorded at base 4acd44f (result: fail (ids not read), accepted by gate for pytest-verbose). build_indexes --check, plan_preflight, check_context, git diff --check all pass."
 ---
 
 # Audit the base state and the test IDs
@@ -45,4 +45,7 @@ If you cannot finish, write "Resume notes" below. Keep the status `in_progress`.
 
 ## Resume notes
 
-(none)
+- Working revision: `4acd44f` (base commit of the audit).
+- Command: `python3 -I <runner>/plans/test-scheduling/pilot/audit.py --target . --suite-cmd "bash scripts/test_docker.sh" --ids pytest-verbose --out <scratch>/audit.md --scratch <scratch>/dir`. Exit 2, `result: fail (ids not read)`. Three runs passed (exit 0): 37.4, 12.2, 11.5 seconds.
+- The Docker script runs `pytest` without `-v`. `f02-declare` adds `-v` and runs the audit again.
+- Skipped: host `docker info` and a host `uv run ... pytest` collect. The agent mode refused them. Next verification: `f02-declare` checks for a host-side command.
