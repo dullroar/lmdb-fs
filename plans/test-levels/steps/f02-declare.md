@@ -1,6 +1,6 @@
 ---
 id: f02-declare
-status: pending
+status: done
 depends_on: [f01-audit]
 touches:
   - test-levels.toml
@@ -14,7 +14,7 @@ requirements: [R2]
 gate: test -s test-levels.toml && python3 tests/test_levels_parity.py && grep -q '^exclusive = true' test-levels.toml && ((grep -q '^result: pass$' plans/test-levels/records/audit.md && grep -q '^ids-equal: yes$' plans/test-levels/records/audit.md) || (grep -q '^result: fail (ids not read)$' plans/test-levels/records/audit.md && grep -q '^ids: none$' plans/test-levels/records/declare.md && grep -q '^ids-reason: .' plans/test-levels/records/declare.md)) && grep -q '^validator: ok$' plans/test-levels/records/declare.md && grep -q '^full-level: passed$' plans/test-levels/records/declare.md && (grep -q '^ids-equal-to-audit: yes$' plans/test-levels/records/declare.md || (grep -q '^ids: none$' plans/test-levels/records/declare.md && grep -q '^ids-reason: .' plans/test-levels/records/declare.md)) && grep -q '^verdict: fresh$' plans/test-levels/records/declare.md && grep -Eq '^runner-commit: [0-9a-f]{40}$' plans/test-levels/records/declare.md && grep -q '^regression: ' plans/test-levels/records/declare.md && (test ! -f scripts/build_indexes.py || python3 scripts/build_indexes.py --check) && python3 scripts/plan_preflight.py plans/test-levels && (test ! -f scripts/check_context.py || python3 scripts/check_context.py) && git diff --check
 claimed_by: ""
 claimed_at: ""
-evidence: ""
+evidence: "gate passed 2026-12-15 at ffea82f plus records; full check passed, verdict fresh"
 ---
 
 # Declare the levels, fix the report if needed and check the head
@@ -57,5 +57,15 @@ Set `status: done`. Fill `evidence` with the gate command, the result and the da
 If you cannot finish, write "Resume notes" below. Keep the status `in_progress`.
 
 ## Resume notes
+
+Worker, 2026-12-15:
+
+- Working revision: `ffea82f` (declaration and parity test). Record: `plans/test-levels/records/declare.md`.
+- `python3 tests/test_levels_parity.py`: 9 tests passed.
+- `levels.py validate test-levels.toml`: `levels: ok`.
+- `python3 scripts/check_context.py`: ok.
+- `checkpoint.py check ... --level full`: `CHECK PASSED` (38.2 s; Docker suite 37.6 s). `evidence.py status`: `verdict fresh`.
+- Host pytest (`uv run --offline --locked pytest -m 'not integration'`): fails, `hypothesis` is not in the offline cache. So no regression level.
+- Skipped: `ids-equal-to-audit` (no IDs, `ids: none` path). `scripts/test_docker.sh` unchanged. Hosted CI on the exact head: not run here. Next verification: read the required checks on the pull request, with `preflight`.
 
 Orchestrator, 2026-12-15: the first attempt found two pytest calls in `scripts/test_docker.sh` (core and FUSE mount), so one log has two summaries. Use "No IDs from one log" above: change no script, set no `ids`, write `ids: none` and `ids-reason`. The gate now accepts that with the audit record as it is.
