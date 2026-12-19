@@ -1,0 +1,34 @@
+# Dependabot opens one pull request each month for each group below.
+# Security fixes do not wait for this schedule. They are a setting of the repository.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
+  - package-ecosystem: uv
+    directory: /
+    schedule:
+      interval: monthly
+    # This file is the pin of the controls library. It is a command, not a list of packages.
+    exclude-paths:
+      - scripts/controls-requirements.txt
+    groups:
+      minor-and-patch:
+        patterns: ["*"]
+        update-types: [minor, patch]
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: monthly
+    # A new Ubuntu release changes the test environment. Change it by hand.
+    ignore:
+      - dependency-name: ubuntu
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+    groups:
+      minor-and-patch:
+        patterns: ["*"]
+        update-types: [minor, patch]
