@@ -8,7 +8,7 @@ This folder holds memories for agents. Humans read `docs/` instead.
 - Each file starts with front matter: `gist: "Read me when: <situation>"`.
 - Edit the existing file for a topic. Do not add a second file for the same topic.
 - Record the date, observation and conditions. Say when the finding may become obsolete.
-- **NEVER put PII, secrets, keys, tokens, passwords, personal paths or private host names in a memory.** Memory files are tracked by Git and can become public.
+- **Do not put PII, secrets, keys, tokens, passwords, personal paths or private host names in a memory**, because Git tracks memory files and they can become public.
 - Write in Simplified Technical English (ASD-STE100).
 - This file is generated. Run `python3 scripts/build_indexes.py` after any change. Do not edit the list below by hand.
 
@@ -17,8 +17,8 @@ Read the list. Open only the files whose "Read me when" or "Read when" line matc
 <!-- BEGIN GENERATED INDEX -->
 
 * [broad-directory-enumeration-cost.md](./broad-directory-enumeration-cost.md)
-  Read when: a broad mounted directory is slow, or changing directory-listing materialization, paging or snapshot behavior.
+  Read me when: a broad mounted directory is slow, or changing directory-listing materialization, paging or snapshot behavior.
 * [fuse-environment-setup.md](./fuse-environment-setup.md)
-  Read when: mounting fails, /dev/fuse is missing, or pyfuse3 will not build, especially on a new host or in WSL.
+  Read me when: mounting fails, /dev/fuse is missing, or pyfuse3 will not build, especially on a new host or in WSL.
 
 <!-- END GENERATED INDEX -->
