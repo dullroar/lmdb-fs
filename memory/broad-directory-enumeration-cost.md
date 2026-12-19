@@ -1,5 +1,5 @@
 ---
-gist: "Read when: a broad mounted directory is slow, or changing directory-listing materialization, paging or snapshot behavior."
+gist: "Read me when: a broad mounted directory is slow, or changing directory-listing materialization, paging or snapshot behavior."
 ---
 
 # Broad directory listings measure materialization, not intersection

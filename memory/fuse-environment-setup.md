@@ -1,5 +1,5 @@
 ---
-gist: "Read when: mounting fails, /dev/fuse is missing, or pyfuse3 will not build, especially on a new host or in WSL."
+gist: "Read me when: mounting fails, /dev/fuse is missing, or pyfuse3 will not build, especially on a new host or in WSL."
 ---
 
 # FUSE availability in WSL
