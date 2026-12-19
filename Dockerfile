@@ -1,4 +1,4 @@
-FROM ghcr.io/astral-sh/uv:0.11.7 AS uv
+FROM ghcr.io/astral-sh/uv:0.14.0 AS uv
 FROM ubuntu:24.04
 
 RUN apt-get update \
