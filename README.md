@@ -13,9 +13,9 @@ ScienceXchange lineage that made this design worth revisiting.
 
 ## Status
 
-This is a greenfield prototype. The first required milestone is a verified
-pyfuse3 mount on the target WSL environment; the semantic model and LMDB index
-follow once that platform gate passes.
+The prototype builds an LMDB index from JSONL metadata and mounts it read-only.
+The [mount example](#build-and-mount-a-corpus) uses a synthetic corpus.
+See the [architecture](docs/architecture.md) for how a query selects payloads.
 
 ## Target environment observed on 2026-09-20
 
@@ -32,14 +32,14 @@ sudo modprobe fuse
 sudo mknod -m 666 /dev/fuse c 10 229
 ```
 
-This only prepares the device; normal filesystem mounts are performed as the
-ordinary user. The smoke command is:
+Run the smoke test as an ordinary user. Create an empty mount directory first.
 
 ```bash
+mkdir /tmp/lmdb-fs-smoke
 uv run python tools/fuse_smoke.py /tmp/lmdb-fs-smoke
 ```
 
-Use `fusermount3 -u /tmp/lmdb-fs-smoke` to unmount after testing.
+In another terminal, use `fusermount3 -u /tmp/lmdb-fs-smoke` to unmount after testing.
 
 ## Development
 
@@ -63,8 +63,7 @@ bash scripts/test_docker.sh
 The test script builds a fresh image from the current contents of indexed
 files. Stage new files and deletions before you run it. The build uses
 `uv.lock` and installs FUSE 3 build dependencies. Build steps need access to
-package registries. Tests run as an ordinary container user with the container
-network disabled.
+package registries. Both test containers run with the network disabled.
 
 The core container checks the source snapshot and runs the non-integration
 tests without a FUSE device. The mount container generates a synthetic corpus
@@ -77,12 +76,8 @@ The full gate needs access to a Linux Docker daemon whose host exposes
 `--security-opt apparmor=unconfined` for the mount container. For Docker under
 WSL, check that the daemon can see the device in its own environment.
 
-To run the migration plan from a checkout with the plan committed, use
-[ralph-looper](https://github.com/dullroar/ralph-looper):
-
-```bash
-ralph-looper --repo "$PWD" --plan ralphify --agent codex
-```
+The [migration plan](plans/archive/ralphify/plan.md) is archived.
+See the [plan index](plans/AGENTS.md) for active work.
 
 ## Build and mount a corpus
 
